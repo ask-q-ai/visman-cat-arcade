@@ -1,0 +1,620 @@
+{
+  "version": 1,
+  "category": "arcade",
+  "scenes": [
+    {
+      "id": "asteroids-scene",
+      "name": "Asteroids Scene",
+      "description": "Classic asteroids with ship thrust/rotation, asteroid splitting, and score tracking.",
+      "category": "arcade",
+      "path": "scenes/asteroids-scene.yaml",
+      "tags": [
+        "arcade",
+        "asteroids",
+        "canvas",
+        "physics",
+        "scene:asteroids-scene",
+        "feature:demo",
+        "domain:arcade",
+        "scene"
+      ],
+      "featured": false,
+      "verified": false,
+      "objectCount": 0,
+      "hasPhysics": true,
+      "has3D": false,
+      "components": [
+        {
+          "name": "scene-canvas",
+          "path": "components/scene-canvas.yaml"
+        },
+        {
+          "name": "scene-ui",
+          "path": "components/scene-ui.yaml"
+        }
+      ]
+    },
+    {
+      "id": "beat-saber-scene",
+      "name": "Beat Saber Scene",
+      "description": "Rhythm slicing demo with dual sabers, beat spawning, combo, and miss tracking.",
+      "category": "arcade",
+      "path": "scenes/beat-saber-scene.yaml",
+      "tags": [
+        "arcade",
+        "rhythm",
+        "threejs",
+        "score",
+        "scene:beat-saber-scene",
+        "feature:demo",
+        "domain:arcade",
+        "beat",
+        "saber",
+        "scene"
+      ],
+      "featured": false,
+      "verified": false,
+      "objectCount": 0,
+      "hasPhysics": true,
+      "has3D": true,
+      "components": [
+        {
+          "name": "scene-ui",
+          "path": "components/scene-ui.yaml"
+        },
+        {
+          "name": "scene-world3d",
+          "path": "components/scene-world3d.yaml"
+        }
+      ]
+    },
+    {
+      "id": "bouncing-ball-hexagon-scene",
+      "name": "Bouncing Ball Hexagon Scene",
+      "description": "Rotating concentric hexagons with multi-ball bounce dynamics and gravity.",
+      "category": "arcade",
+      "path": "scenes/bouncing-ball-hexagon-scene.yaml",
+      "tags": [
+        "arcade",
+        "physics",
+        "canvas",
+        "hexagon",
+        "scene:bouncing-ball-hexagon-scene",
+        "feature:demo",
+        "domain:arcade",
+        "bouncing",
+        "ball",
+        "scene"
+      ],
+      "featured": false,
+      "verified": false,
+      "objectCount": 0,
+      "hasPhysics": true,
+      "has3D": false,
+      "components": [
+        {
+          "name": "scene-canvas",
+          "path": "components/scene-canvas.yaml"
+        },
+        {
+          "name": "scene-ui",
+          "path": "components/scene-ui.yaml"
+        }
+      ]
+    },
+    {
+      "id": "breakout-scene",
+      "name": "Breakout Scene",
+      "description": "Brick breaker with paddle controls, scoring, and restart state.",
+      "category": "arcade",
+      "path": "scenes/breakout-scene.yaml",
+      "tags": [
+        "arcade",
+        "breakout",
+        "canvas",
+        "physics",
+        "scene:breakout-scene",
+        "feature:demo",
+        "domain:arcade",
+        "scene"
+      ],
+      "featured": false,
+      "verified": false,
+      "objectCount": 0,
+      "hasPhysics": true,
+      "has3D": false,
+      "components": [
+        {
+          "name": "scene-canvas",
+          "path": "components/scene-canvas.yaml"
+        },
+        {
+          "name": "scene-ui",
+          "path": "components/scene-ui.yaml"
+        }
+      ]
+    },
+    {
+      "id": "pinball-scene",
+      "name": "Pinball Scene",
+      "description": "Arcade pinball table with flippers, bumpers, spinner, and drain restart.",
+      "category": "arcade",
+      "path": "scenes/pinball-scene.yaml",
+      "tags": [
+        "arcade",
+        "pinball",
+        "canvas",
+        "physics",
+        "scene:pinball-scene",
+        "feature:demo",
+        "domain:arcade",
+        "scene"
+      ],
+      "featured": false,
+      "verified": false,
+      "objectCount": 0,
+      "hasPhysics": true,
+      "has3D": false,
+      "components": [
+        {
+          "name": "scene-canvas",
+          "path": "components/scene-canvas.yaml"
+        },
+        {
+          "name": "scene-ui",
+          "path": "components/scene-ui.yaml"
+        }
+      ]
+    },
+    {
+      "id": "firing-range-3d-scene",
+      "name": "Firing Range 3D Scene",
+      "description": "3D cannon with yaw/pitch aiming and target grid.",
+      "category": "arcade",
+      "path": "scenes/firing-range-3d-scene.yaml",
+      "tags": [
+        "arcade",
+        "threejs",
+        "firing",
+        "physics",
+        "scene:firing-range-3d-scene",
+        "feature:demo",
+        "domain:arcade",
+        "range",
+        "3d",
+        "scene"
+      ],
+      "featured": false,
+      "verified": false,
+      "objectCount": 0,
+      "hasPhysics": true,
+      "has3D": true,
+      "components": [
+        {
+          "name": "scene-ui",
+          "path": "components/scene-ui.yaml"
+        },
+        {
+          "name": "scene-world3d",
+          "path": "components/scene-world3d.yaml"
+        }
+      ]
+    },
+    {
+      "id": "firing-range-scene",
+      "name": "Firing Range Scene",
+      "description": "2D cannon and targets with score updates.",
+      "category": "arcade",
+      "path": "scenes/firing-range-scene.yaml",
+      "tags": [
+        "arcade",
+        "firing",
+        "canvas",
+        "physics",
+        "scene:firing-range-scene",
+        "feature:demo",
+        "domain:arcade",
+        "range",
+        "scene"
+      ],
+      "featured": false,
+      "verified": false,
+      "objectCount": 0,
+      "hasPhysics": true,
+      "has3D": false,
+      "components": [
+        {
+          "name": "scene-canvas",
+          "path": "components/scene-canvas.yaml"
+        },
+        {
+          "name": "scene-ui",
+          "path": "components/scene-ui.yaml"
+        }
+      ]
+    },
+    {
+      "id": "flappy-bird-scene",
+      "name": "Flappy Bird Scene",
+      "description": "Pulse-driven pipe spawning and flap controls with restart flow.",
+      "category": "arcade",
+      "path": "scenes/flappy-bird-scene.yaml",
+      "tags": [
+        "arcade",
+        "flappy",
+        "canvas",
+        "pulse",
+        "scene:flappy-bird-scene",
+        "feature:demo",
+        "domain:arcade",
+        "bird",
+        "scene"
+      ],
+      "featured": false,
+      "verified": false,
+      "objectCount": 0,
+      "hasPhysics": true,
+      "has3D": false,
+      "components": [
+        {
+          "name": "scene-canvas",
+          "path": "components/scene-canvas.yaml"
+        },
+        {
+          "name": "scene-ui",
+          "path": "components/scene-ui.yaml"
+        }
+      ]
+    },
+    {
+      "id": "pacman-grid-scene",
+      "name": "Pacman Grid Scene",
+      "description": "Grid-based pacman movement with auto-placed dots and ghost AI.",
+      "category": "arcade",
+      "path": "scenes/pacman-grid-scene.yaml",
+      "tags": [
+        "arcade",
+        "pacman",
+        "grid",
+        "canvas",
+        "scene:pacman-grid-scene",
+        "feature:demo",
+        "domain:arcade",
+        "scene"
+      ],
+      "featured": false,
+      "verified": false,
+      "objectCount": 0,
+      "hasPhysics": true,
+      "has3D": false,
+      "components": [
+        {
+          "name": "scene-core",
+          "path": "components/scene-core.yaml"
+        },
+        {
+          "name": "scene-ui",
+          "path": "components/scene-ui.yaml"
+        }
+      ]
+    },
+    {
+      "id": "pong-hand-tracking-scene",
+      "name": "Pong Hand Tracking Scene",
+      "description": "Pong variant with paddles driven by tracker hand streams.",
+      "category": "arcade",
+      "path": "scenes/pong-hand-tracking-scene.yaml",
+      "tags": [
+        "arcade",
+        "pong",
+        "tracker",
+        "canvas",
+        "scene:pong-hand-tracking-scene",
+        "feature:demo",
+        "domain:arcade",
+        "hand",
+        "tracking",
+        "scene"
+      ],
+      "featured": false,
+      "verified": false,
+      "objectCount": 0,
+      "hasPhysics": true,
+      "has3D": false,
+      "components": [
+        {
+          "name": "scene-core",
+          "path": "components/scene-core.yaml"
+        }
+      ]
+    },
+    {
+      "id": "pong-scene",
+      "name": "Pong Scene",
+      "description": "Classic pong with keyboard-controlled paddles and score goals.",
+      "category": "arcade",
+      "path": "scenes/pong-scene.yaml",
+      "tags": [
+        "arcade",
+        "pong",
+        "canvas",
+        "physics",
+        "scene:pong-scene",
+        "feature:demo",
+        "domain:arcade",
+        "scene"
+      ],
+      "featured": false,
+      "verified": false,
+      "objectCount": 0,
+      "hasPhysics": true,
+      "has3D": false,
+      "components": [
+        {
+          "name": "scene-canvas",
+          "path": "components/scene-canvas.yaml"
+        },
+        {
+          "name": "scene-ui",
+          "path": "components/scene-ui.yaml"
+        }
+      ]
+    },
+    {
+      "id": "snake-scene",
+      "name": "Snake Scene",
+      "description": "Pulse-driven snake movement with tail propagation, food respawn, and restart flow.",
+      "category": "arcade",
+      "path": "scenes/snake-scene.yaml",
+      "tags": [
+        "arcade",
+        "snake",
+        "canvas",
+        "pulse",
+        "scene:snake-scene",
+        "feature:demo",
+        "domain:arcade",
+        "scene"
+      ],
+      "featured": false,
+      "verified": false,
+      "objectCount": 0,
+      "hasPhysics": true,
+      "has3D": false,
+      "components": [
+        {
+          "name": "scene-canvas",
+          "path": "components/scene-canvas.yaml"
+        },
+        {
+          "name": "scene-ui",
+          "path": "components/scene-ui.yaml"
+        }
+      ]
+    },
+    {
+      "id": "space-invaders-3d-scene",
+      "name": "Space Invaders 3D Scene",
+      "description": "ThreeJS invader grid with player shots, bounded swarm movement, and score UI.",
+      "category": "arcade",
+      "path": "scenes/space-invaders-3d-scene.yaml",
+      "tags": [
+        "arcade",
+        "invaders",
+        "threejs",
+        "score",
+        "scene:space-invaders-3d-scene",
+        "feature:demo",
+        "domain:arcade",
+        "space",
+        "3d",
+        "scene"
+      ],
+      "featured": false,
+      "verified": false,
+      "objectCount": 0,
+      "hasPhysics": true,
+      "has3D": true,
+      "components": [
+        {
+          "name": "scene-ui",
+          "path": "components/scene-ui.yaml"
+        },
+        {
+          "name": "scene-world3d",
+          "path": "components/scene-world3d.yaml"
+        }
+      ]
+    },
+    {
+      "id": "space-invaders-scene",
+      "name": "Space Invaders Scene",
+      "description": "Shooter demo with player shots, invader grid, and scoring.",
+      "category": "arcade",
+      "path": "scenes/space-invaders-scene.yaml",
+      "tags": [
+        "arcade",
+        "invaders",
+        "canvas",
+        "score",
+        "scene:space-invaders-scene",
+        "feature:demo",
+        "domain:arcade",
+        "space",
+        "scene"
+      ],
+      "featured": false,
+      "verified": false,
+      "objectCount": 0,
+      "hasPhysics": true,
+      "has3D": false,
+      "components": [
+        {
+          "name": "scene-canvas",
+          "path": "components/scene-canvas.yaml"
+        },
+        {
+          "name": "scene-ui",
+          "path": "components/scene-ui.yaml"
+        }
+      ]
+    },
+    {
+      "id": "virtual-sticks-scene",
+      "name": "Virtual Sticks Scene",
+      "description": "Virtual Sticks Scene demo scene.",
+      "category": "arcade",
+      "path": "scenes/virtual-sticks-scene.yaml",
+      "tags": [
+        "scene:virtual-sticks-scene",
+        "feature:demo",
+        "domain:arcade",
+        "virtual",
+        "sticks",
+        "scene"
+      ],
+      "featured": false,
+      "verified": false,
+      "objectCount": 0,
+      "hasPhysics": true,
+      "has3D": false,
+      "components": [
+        {
+          "name": "scene-3d",
+          "path": "components/scene-3d.yaml"
+        },
+        {
+          "name": "scene-canvas",
+          "path": "components/scene-canvas.yaml"
+        },
+        {
+          "name": "scene-ui",
+          "path": "components/scene-ui.yaml"
+        }
+      ]
+    },
+    {
+      "id": "flight-sim",
+      "name": "Flight Sim",
+      "description": "Flight Sim demo scene.",
+      "category": "arcade",
+      "path": "scenes/flight-sim.yaml",
+      "tags": [
+        "scene:flight-sim",
+        "feature:demo",
+        "domain:arcade",
+        "flight",
+        "sim"
+      ],
+      "featured": false,
+      "verified": false,
+      "objectCount": 0,
+      "hasPhysics": true,
+      "has3D": true,
+      "components": [
+        {
+          "name": "scene-3d",
+          "path": "components/scene-3d.yaml"
+        },
+        {
+          "name": "scene-ui",
+          "path": "components/scene-ui.yaml"
+        }
+      ]
+    },
+    {
+      "id": "flight-sim-city",
+      "name": "Flight Sim City",
+      "description": "Flight Sim City demo scene.",
+      "category": "arcade",
+      "path": "scenes/flight-sim-city.yaml",
+      "tags": [
+        "scene:flight-sim-city",
+        "feature:demo",
+        "domain:arcade",
+        "flight",
+        "sim",
+        "city"
+      ],
+      "featured": false,
+      "verified": false,
+      "objectCount": 0,
+      "hasPhysics": true,
+      "has3D": true,
+      "components": [
+        {
+          "name": "scene-3d",
+          "path": "components/scene-3d.yaml"
+        },
+        {
+          "name": "scene-ui",
+          "path": "components/scene-ui.yaml"
+        }
+      ]
+    },
+    {
+      "id": "flight-sim-city-lite",
+      "name": "Flight Sim City Lite",
+      "description": "Flight Sim City Lite demo scene.",
+      "category": "arcade",
+      "path": "scenes/flight-sim-city-lite.yaml",
+      "tags": [
+        "scene:flight-sim-city-lite",
+        "feature:demo",
+        "domain:arcade",
+        "flight",
+        "sim",
+        "city",
+        "lite"
+      ],
+      "featured": false,
+      "verified": false,
+      "objectCount": 0,
+      "hasPhysics": true,
+      "has3D": true,
+      "components": [
+        {
+          "name": "scene-3d",
+          "path": "components/scene-3d.yaml"
+        },
+        {
+          "name": "scene-ui",
+          "path": "components/scene-ui.yaml"
+        }
+      ]
+    },
+    {
+      "id": "angry-birds",
+      "name": "Angry Birds",
+      "description": "Physics-based slingshot destruction with pigs, structures, and win/lose flow.",
+      "category": "arcade",
+      "path": "scenes/angry-birds.yaml",
+      "tags": [
+        "arcade",
+        "angry-birds",
+        "canvas",
+        "physics",
+        "scene:angry-birds",
+        "feature:demo",
+        "domain:arcade",
+        "angry",
+        "birds"
+      ],
+      "featured": false,
+      "verified": false,
+      "objectCount": 0,
+      "hasPhysics": true,
+      "has3D": false,
+      "components": [
+        {
+          "name": "scene-canvas",
+          "path": "components/scene-canvas.yaml"
+        },
+        {
+          "name": "scene-ui",
+          "path": "components/scene-ui.yaml"
+        }
+      ]
+    }
+  ]
+}

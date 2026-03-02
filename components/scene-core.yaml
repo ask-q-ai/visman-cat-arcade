@@ -1,0 +1,147 @@
+components:
+  scene-core:
+    tags:
+      - "scene:pacman-grid-scene"
+      - "feature:demo"
+      - "domain:arcade"
+    objects:
+      -
+        id: pacman
+        type: arc
+        context: canvas
+        tags:
+          - "entity:player"
+          - "interaction:control"
+          - "scene:pacman-grid-scene"
+          - "feature:demo"
+          - "domain:arcade"
+        position:
+          x: 0
+          y: 0
+        grid:
+          mode: grid
+          startCell:
+            row: 9
+            col: 1
+          moveSpeed: 5
+          gridBlocking:
+            - wall
+          gridTrigger:
+            - dot
+          onGridEnter:
+            dot: eat_dot
+        size:
+          radius: 8
+        properties:
+          startAngle: 0.35
+          endAngle: 5.95
+        style:
+          fillStyle: "#FDD835"
+          strokeStyle: "#FBC02D"
+          lineWidth: 1
+        actions:
+          move_left:
+            grid:
+              direction: left
+          move_right:
+            grid:
+              direction: right
+          move_up:
+            grid:
+              direction: up
+          move_down:
+            grid:
+              direction: down
+          eat_dot:
+            stateMutations:
+              -
+                path: vm.score
+                operation: increment
+                value: 10
+        callbacks:
+          onKeyPress:
+            ArrowLeft: move_left
+            ArrowRight: move_right
+            ArrowUp: move_up
+            ArrowDown: move_down
+      -
+        id: "dot-{row}-{col}"
+        grid:
+          autoPlace: dot
+        type: circle
+        context: canvas
+        tags:
+          - "entity:food"
+          - "interaction:collect"
+          - "scene:pacman-grid-scene"
+          - "feature:demo"
+          - "domain:arcade"
+        position:
+          x: 0
+          y: 0
+        size:
+          radius: 3
+        style:
+          fillStyle: "#FFF59D"
+          strokeStyle: rgba(0,0,0,0)
+          lineWidth: 0
+        collision:
+          collisionGroups:
+            - food
+          trigger: true
+          triggerOnce: true
+      -
+        id: "ghost-red"
+        type: circle
+        context: canvas
+        tags:
+          - "entity:enemy"
+          - "scene:pacman-grid-scene"
+          - "feature:demo"
+          - "domain:arcade"
+        position:
+          x: 0
+          y: 0
+        grid:
+          mode: grid
+          startCell:
+            row: 9
+            col: 10
+          moveSpeed: 4
+          ai: random_turn
+          gridBlocking:
+            - wall
+        size:
+          radius: 8
+        style:
+          fillStyle: "#FF5252"
+          strokeStyle: "#D32F2F"
+          lineWidth: 1
+      -
+        id: "ghost-pink"
+        type: circle
+        context: canvas
+        tags:
+          - "entity:enemy"
+          - "scene:pacman-grid-scene"
+          - "feature:demo"
+          - "domain:arcade"
+        position:
+          x: 0
+          y: 0
+        grid:
+          mode: grid
+          startCell:
+            row: 9
+            col: 11
+          moveSpeed: 3
+          ai: random_turn
+          gridBlocking:
+            - wall
+        size:
+          radius: 8
+        style:
+          fillStyle: "#F48FB1"
+          strokeStyle: "#C2185B"
+          lineWidth: 1
+

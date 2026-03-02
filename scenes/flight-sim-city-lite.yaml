@@ -1,0 +1,1185 @@
+initial_vm_state:
+  yaw: 0
+  pitch: 0
+  speed: 18
+  camera_mode: chase
+  yaw_delta: 0
+  yaw_input: 0
+  plane_x: 0
+  plane_y: 15
+  gesture_pointer_x: 0.5
+  gesture_pointer_y: 0.5
+  hover_ready: false
+  hover_in_circle: false
+  thumb_pinch: 0
+stateConstraints:
+  -
+    path: vm.yaw
+    mode: wrap
+    min: -3.141592653589793
+    max: 3.141592653589793
+  -
+    path: vm.pitch
+    mode: clamp
+    min: -0.6
+    max: 0.6
+  -
+    path: vm.speed
+    mode: clamp
+    min: 0
+    max: 85
+  -
+    path: vm.yaw_delta
+    mode: clamp
+    min: -0.42
+    max: 0.42
+  -
+    path: vm.yaw_input
+    mode: clamp
+    min: -1
+    max: 1
+  -
+    path: vm.plane_x
+    mode: clamp
+    min: -24
+    max: 24
+  -
+    path: vm.plane_y
+    mode: clamp
+    min: 3
+    max: 44
+  -
+    path: vm.gesture_pointer_x
+    mode: clamp
+    min: 0
+    max: 1
+  -
+    path: vm.gesture_pointer_y
+    mode: clamp
+    min: 0
+    max: 1
+  -
+    path: vm.thumb_pinch
+    mode: clamp
+    min: 0
+    max: 1
+hub_streams:
+  enabled: true
+  requests:
+    -
+      channelId: tracker
+      path: hands.left
+      intervalMs: 33
+    -
+      channelId: tracker
+      path: hands.right
+      intervalMs: 33
+    -
+      channelId: tracker
+      path: gesture.left
+      intervalMs: 33
+    -
+      channelId: tracker
+      path: gesture.right
+      intervalMs: 33
+camera:
+  followTarget: plane
+  followOffset:
+    x: 0
+    y: 2.2
+    z: 8
+  followSmoothing: 0.16
+  fov: 72
+  lookAhead: 10
+  cameraDamping: 8
+  speedFovBoost: 0.02
+  turnBank: 0
+  microShake: 0.004
+  activeProfilePath: @vm.camera_mode
+  profiles:
+    chase:
+      followTarget: plane
+      followOffset:
+        x: 0
+        y: 2.2
+        z: 8
+      followSmoothing: 0.16
+      fov: 72
+      lookAhead: 10
+      cameraDamping: 8
+      speedFovBoost: 0.02
+      turnBank: 0
+      microShake: 0.004
+    pov:
+      followTarget: plane
+      followOffset:
+        x: 0
+        y: 0.58
+        z: 0.2
+      followSmoothing: 0.2
+      fov: 86
+      lookAhead: 24
+      cameraDamping: 12
+      speedFovBoost: 0.014
+      turnBank: 0
+      microShake: 0.003
+  enableControls: false
+background:
+  color: "#A9CBE6"
+atmosphere:
+  preset: day
+  fogColor: "#D2E1EA"
+  fogNear: 130
+  fogFar: 780
+  density: 0.0002
+  exposure: 1.03
+shadows:
+  enabled: false
+  autoUpdate: false
+postProcessing:
+  enabled: false
+  bloomEnabled: false
+  filmEnabled: false
+lights:
+  -
+    id: "city-ambient-lite"
+    type: ambient
+    color: "#F3F6FB"
+    intensity: 0.8
+  -
+    id: "sun-lite"
+    type: directional
+    color: "#FFF7E6"
+    intensity: 1
+    position:
+      x: 44
+      y: 60
+      z: 30
+    castShadow: false
+components:
+  scene-ui:
+    tags:
+      - "scene:flight-sim-city-lite"
+      - "feature:demo"
+      - "domain:arcade"
+      - "entity:ui"
+    objects:
+      -
+        id: "hud-lite"
+        context: dom
+        type: div
+        position:
+          x: 20
+          y: 15
+        properties:
+          text: CITY FLIGHT LITE  SPD {{ @vm.speed }}  YAW {{ @vm.yaw }}
+        style:
+          color: "#72E1FF"
+          fontSize: 16
+          fontFamily: monospace
+          fontWeight: bold
+        tags:
+          - "scene:flight-sim-city-lite"
+          - "feature:demo"
+          - "domain:arcade"
+          - "entity:ui"
+      -
+        id: "controls-lite"
+        context: dom
+        type: div
+        position:
+          x: 20
+          y: 330
+        properties:
+          text: "ARROWS bank+turn | W/S throttle | C camera | right-hand hover+point"
+        style:
+          color: rgba(255,255,255,0.72)
+          fontSize: 13
+          fontFamily: monospace
+        tags:
+          - "scene:flight-sim-city-lite"
+          - "feature:demo"
+          - "domain:arcade"
+          - "entity:ui"
+      -
+        id: "hand-status-lite"
+        context: dom
+        type: div
+        position:
+          x: 20
+          y: 48
+        properties:
+          text: "HAND {{ (@vm.hover_ready ?? false) ? ((@vm.hover_in_circle ?? false) ? 'HOVER' : 'MOVE') : 'IDLE' }}  PINCH {{ (@vm.thumb_pinch ?? 0).toFixed(2) }}  SPD {{ (@vm.speed ?? 0).toFixed(1) }}"
+        style:
+          color: "{{ (@vm.hover_ready ?? false) ? \"#A3FFD8\" : \"rgba(255,255,255,0.62)\" }}"
+          fontSize: 12
+          fontFamily: monospace
+      -
+        id: "hand-hover-ring-lite"
+        context: dom
+        type: div
+        position:
+          x: 292
+          y: 150
+        properties:
+          text: O
+        style:
+          color: "{{ (@vm.hover_ready ?? false) ? ((@vm.hover_in_circle ?? false) ? \"#5EF8B4\" : \"#9ED9FF\") : \"rgba(255,255,255,0.3)\" }}"
+          fontSize: 52
+          fontFamily: monospace
+          fontWeight: bold
+      -
+        id: "hand-pointer-lite"
+        context: dom
+        type: div
+        position:
+          x: "{{ ((@vm.gesture_pointer_x ?? 0.5) * 640) - 7 }}"
+          y: "{{ ((@vm.gesture_pointer_y ?? 0.5) * 360) - 10 }}"
+        properties:
+          text: *
+        style:
+          color: "{{ (@vm.hover_ready ?? false) ? \"#FFEE88\" : \"rgba(255,255,255,0.45)\" }}"
+          fontSize: 22
+          fontFamily: monospace
+          fontWeight: bold
+  scene-3d:
+    tags:
+      - "scene:flight-sim-city-lite"
+      - "feature:demo"
+      - "domain:arcade"
+      - "entity:threejs"
+    objects:
+      -
+        id: "city-foundation-lite"
+        context: threejs
+        type: box
+        position:
+          x: 0
+          y: -0.24
+          z: -70
+        size:
+          width: 130
+          height: 0.5
+          depth: 420
+        material:
+          color: "#6A7E8E"
+          usePbr: true
+          roughness: 0.86
+          metalness: 0.08
+        tags:
+          - "scene:flight-sim-city-lite"
+          - "feature:demo"
+          - "domain:arcade"
+          - "entity:threejs"
+      -
+        id: "runway-deck-lite"
+        context: threejs
+        type: box
+        position:
+          x: 0
+          y: 0.01
+          z: -70
+        size:
+          width: 8.4
+          height: 0.08
+          depth: 360
+        material:
+          color: "#536778"
+          usePbr: true
+          roughness: 0.72
+          metalness: 0.12
+        tags:
+          - "scene:flight-sim-city-lite"
+          - "feature:demo"
+          - "domain:arcade"
+          - "entity:threejs"
+      -
+        id: "runway-dash-lite-0"
+        context: threejs
+        type: box
+        position:
+          x: 0
+          y: 0.08
+          z: 120
+        size:
+          width: 0.38
+          height: 0.04
+          depth: 4
+        material:
+          color: "#DDE7F4"
+          opacity: 0.45
+          usePbr: true
+          roughness: 0.48
+          metalness: 0.36
+        tags:
+          - "scene:flight-sim-city-lite"
+          - "feature:demo"
+          - "domain:arcade"
+          - "entity:threejs"
+      -
+        id: "runway-dash-lite-1"
+        context: threejs
+        type: box
+        position:
+          x: 0
+          y: 0.08
+          z: 104
+        size:
+          width: 0.38
+          height: 0.04
+          depth: 4
+        material:
+          color: "#DDE7F4"
+          opacity: 0.45
+          usePbr: true
+          roughness: 0.48
+          metalness: 0.36
+        tags:
+          - "scene:flight-sim-city-lite"
+          - "feature:demo"
+          - "domain:arcade"
+          - "entity:threejs"
+      -
+        id: "runway-dash-lite-2"
+        context: threejs
+        type: box
+        position:
+          x: 0
+          y: 0.08
+          z: 88
+        size:
+          width: 0.38
+          height: 0.04
+          depth: 4
+        material:
+          color: "#DDE7F4"
+          opacity: 0.45
+          usePbr: true
+          roughness: 0.48
+          metalness: 0.36
+        tags:
+          - "scene:flight-sim-city-lite"
+          - "feature:demo"
+          - "domain:arcade"
+          - "entity:threejs"
+      -
+        id: "runway-dash-lite-3"
+        context: threejs
+        type: box
+        position:
+          x: 0
+          y: 0.08
+          z: 72
+        size:
+          width: 0.38
+          height: 0.04
+          depth: 4
+        material:
+          color: "#DDE7F4"
+          opacity: 0.45
+          usePbr: true
+          roughness: 0.48
+          metalness: 0.36
+        tags:
+          - "scene:flight-sim-city-lite"
+          - "feature:demo"
+          - "domain:arcade"
+          - "entity:threejs"
+      -
+        id: "runway-dash-lite-4"
+        context: threejs
+        type: box
+        position:
+          x: 0
+          y: 0.08
+          z: 56
+        size:
+          width: 0.38
+          height: 0.04
+          depth: 4
+        material:
+          color: "#DDE7F4"
+          opacity: 0.45
+          usePbr: true
+          roughness: 0.48
+          metalness: 0.36
+        tags:
+          - "scene:flight-sim-city-lite"
+          - "feature:demo"
+          - "domain:arcade"
+          - "entity:threejs"
+      -
+        id: "runway-dash-lite-5"
+        context: threejs
+        type: box
+        position:
+          x: 0
+          y: 0.08
+          z: 40
+        size:
+          width: 0.38
+          height: 0.04
+          depth: 4
+        material:
+          color: "#DDE7F4"
+          opacity: 0.45
+          usePbr: true
+          roughness: 0.48
+          metalness: 0.36
+        tags:
+          - "scene:flight-sim-city-lite"
+          - "feature:demo"
+          - "domain:arcade"
+          - "entity:threejs"
+      -
+        id: "runway-dash-lite-6"
+        context: threejs
+        type: box
+        position:
+          x: 0
+          y: 0.08
+          z: 24
+        size:
+          width: 0.38
+          height: 0.04
+          depth: 4
+        material:
+          color: "#DDE7F4"
+          opacity: 0.45
+          usePbr: true
+          roughness: 0.48
+          metalness: 0.36
+        tags:
+          - "scene:flight-sim-city-lite"
+          - "feature:demo"
+          - "domain:arcade"
+          - "entity:threejs"
+      -
+        id: "runway-dash-lite-7"
+        context: threejs
+        type: box
+        position:
+          x: 0
+          y: 0.08
+          z: 8
+        size:
+          width: 0.38
+          height: 0.04
+          depth: 4
+        material:
+          color: "#DDE7F4"
+          opacity: 0.45
+          usePbr: true
+          roughness: 0.48
+          metalness: 0.36
+        tags:
+          - "scene:flight-sim-city-lite"
+          - "feature:demo"
+          - "domain:arcade"
+          - "entity:threejs"
+      -
+        id: "runway-dash-lite-8"
+        context: threejs
+        type: box
+        position:
+          x: 0
+          y: 0.08
+          z: -8
+        size:
+          width: 0.38
+          height: 0.04
+          depth: 4
+        material:
+          color: "#DDE7F4"
+          opacity: 0.45
+          usePbr: true
+          roughness: 0.48
+          metalness: 0.36
+        tags:
+          - "scene:flight-sim-city-lite"
+          - "feature:demo"
+          - "domain:arcade"
+          - "entity:threejs"
+      -
+        id: "runway-dash-lite-9"
+        context: threejs
+        type: box
+        position:
+          x: 0
+          y: 0.08
+          z: -24
+        size:
+          width: 0.38
+          height: 0.04
+          depth: 4
+        material:
+          color: "#DDE7F4"
+          opacity: 0.45
+          usePbr: true
+          roughness: 0.48
+          metalness: 0.36
+        tags:
+          - "scene:flight-sim-city-lite"
+          - "feature:demo"
+          - "domain:arcade"
+          - "entity:threejs"
+      -
+        id: "runway-dash-lite-10"
+        context: threejs
+        type: box
+        position:
+          x: 0
+          y: 0.08
+          z: -40
+        size:
+          width: 0.38
+          height: 0.04
+          depth: 4
+        material:
+          color: "#DDE7F4"
+          opacity: 0.45
+          usePbr: true
+          roughness: 0.48
+          metalness: 0.36
+        tags:
+          - "scene:flight-sim-city-lite"
+          - "feature:demo"
+          - "domain:arcade"
+          - "entity:threejs"
+      -
+        id: "runway-dash-lite-11"
+        context: threejs
+        type: box
+        position:
+          x: 0
+          y: 0.08
+          z: -56
+        size:
+          width: 0.38
+          height: 0.04
+          depth: 4
+        material:
+          color: "#DDE7F4"
+          opacity: 0.45
+          usePbr: true
+          roughness: 0.48
+          metalness: 0.36
+        tags:
+          - "scene:flight-sim-city-lite"
+          - "feature:demo"
+          - "domain:arcade"
+          - "entity:threejs"
+      -
+        id: "runway-dash-lite-12"
+        context: threejs
+        type: box
+        position:
+          x: 0
+          y: 0.08
+          z: -72
+        size:
+          width: 0.38
+          height: 0.04
+          depth: 4
+        material:
+          color: "#DDE7F4"
+          opacity: 0.45
+          usePbr: true
+          roughness: 0.48
+          metalness: 0.36
+        tags:
+          - "scene:flight-sim-city-lite"
+          - "feature:demo"
+          - "domain:arcade"
+          - "entity:threejs"
+      -
+        id: "runway-dash-lite-13"
+        context: threejs
+        type: box
+        position:
+          x: 0
+          y: 0.08
+          z: -88
+        size:
+          width: 0.38
+          height: 0.04
+          depth: 4
+        material:
+          color: "#DDE7F4"
+          opacity: 0.45
+          usePbr: true
+          roughness: 0.48
+          metalness: 0.36
+        tags:
+          - "scene:flight-sim-city-lite"
+          - "feature:demo"
+          - "domain:arcade"
+          - "entity:threejs"
+      -
+        id: "runway-dash-lite-14"
+        context: threejs
+        type: box
+        position:
+          x: 0
+          y: 0.08
+          z: -104
+        size:
+          width: 0.38
+          height: 0.04
+          depth: 4
+        material:
+          color: "#DDE7F4"
+          opacity: 0.45
+          usePbr: true
+          roughness: 0.48
+          metalness: 0.36
+        tags:
+          - "scene:flight-sim-city-lite"
+          - "feature:demo"
+          - "domain:arcade"
+          - "entity:threejs"
+      -
+        id: "runway-dash-lite-15"
+        context: threejs
+        type: box
+        position:
+          x: 0
+          y: 0.08
+          z: -120
+        size:
+          width: 0.38
+          height: 0.04
+          depth: 4
+        material:
+          color: "#DDE7F4"
+          opacity: 0.45
+          usePbr: true
+          roughness: 0.48
+          metalness: 0.36
+        tags:
+          - "scene:flight-sim-city-lite"
+          - "feature:demo"
+          - "domain:arcade"
+          - "entity:threejs"
+      -
+        id: "runway-dash-lite-16"
+        context: threejs
+        type: box
+        position:
+          x: 0
+          y: 0.08
+          z: -136
+        size:
+          width: 0.38
+          height: 0.04
+          depth: 4
+        material:
+          color: "#DDE7F4"
+          opacity: 0.45
+          usePbr: true
+          roughness: 0.48
+          metalness: 0.36
+        tags:
+          - "scene:flight-sim-city-lite"
+          - "feature:demo"
+          - "domain:arcade"
+          - "entity:threejs"
+      -
+        id: "runway-dash-lite-17"
+        context: threejs
+        type: box
+        position:
+          x: 0
+          y: 0.08
+          z: -152
+        size:
+          width: 0.38
+          height: 0.04
+          depth: 4
+        material:
+          color: "#DDE7F4"
+          opacity: 0.45
+          usePbr: true
+          roughness: 0.48
+          metalness: 0.36
+        tags:
+          - "scene:flight-sim-city-lite"
+          - "feature:demo"
+          - "domain:arcade"
+          - "entity:threejs"
+      -
+        id: "west-lite-tower-0"
+        context: threejs
+        type: box
+        position:
+          x: -12.8
+          y: 6.5
+          z: 36
+        size:
+          width: 5.2
+          height: 13
+          depth: 5.2
+        material:
+          color: "#465C73"
+          usePbr: true
+          roughness: 0.7
+          metalness: 0.2
+        collision:
+          collidable: true
+          collisionGroups:
+            - building
+          collidesWith:
+            - rocket
+        tags:
+          - "scene:flight-sim-city-lite"
+          - "feature:demo"
+          - "domain:arcade"
+          - "entity:threejs"
+      -
+        id: "west-lite-tower-1"
+        context: threejs
+        type: box
+        position:
+          x: -12.8
+          y: 8
+          z: 0
+        size:
+          width: 5.2
+          height: 16
+          depth: 5.2
+        material:
+          color: "#3D5267"
+          usePbr: true
+          roughness: 0.7
+          metalness: 0.2
+        collision:
+          collidable: true
+          collisionGroups:
+            - building
+          collidesWith:
+            - rocket
+        tags:
+          - "scene:flight-sim-city-lite"
+          - "feature:demo"
+          - "domain:arcade"
+          - "entity:threejs"
+      -
+        id: "west-lite-tower-2"
+        context: threejs
+        type: box
+        position:
+          x: -12.8
+          y: 7.5
+          z: -36
+        size:
+          width: 5.2
+          height: 15
+          depth: 5.2
+        material:
+          color: "#465C73"
+          usePbr: true
+          roughness: 0.7
+          metalness: 0.2
+        collision:
+          collidable: true
+          collisionGroups:
+            - building
+          collidesWith:
+            - rocket
+        tags:
+          - "scene:flight-sim-city-lite"
+          - "feature:demo"
+          - "domain:arcade"
+          - "entity:threejs"
+      -
+        id: "west-lite-tower-3"
+        context: threejs
+        type: box
+        position:
+          x: -12.8
+          y: 9
+          z: -72
+        size:
+          width: 5.2
+          height: 18
+          depth: 5.2
+        material:
+          color: "#3D5267"
+          usePbr: true
+          roughness: 0.7
+          metalness: 0.2
+        collision:
+          collidable: true
+          collisionGroups:
+            - building
+          collidesWith:
+            - rocket
+        tags:
+          - "scene:flight-sim-city-lite"
+          - "feature:demo"
+          - "domain:arcade"
+          - "entity:threejs"
+      -
+        id: "east-lite-tower-0"
+        context: threejs
+        type: box
+        position:
+          x: 12.8
+          y: 7
+          z: 36
+        size:
+          width: 5.2
+          height: 14
+          depth: 5.2
+        material:
+          color: "#465C73"
+          usePbr: true
+          roughness: 0.7
+          metalness: 0.2
+        collision:
+          collidable: true
+          collisionGroups:
+            - building
+          collidesWith:
+            - rocket
+        tags:
+          - "scene:flight-sim-city-lite"
+          - "feature:demo"
+          - "domain:arcade"
+          - "entity:threejs"
+      -
+        id: "east-lite-tower-1"
+        context: threejs
+        type: box
+        position:
+          x: 12.8
+          y: 8.5
+          z: 0
+        size:
+          width: 5.2
+          height: 17
+          depth: 5.2
+        material:
+          color: "#3D5267"
+          usePbr: true
+          roughness: 0.7
+          metalness: 0.2
+        collision:
+          collidable: true
+          collisionGroups:
+            - building
+          collidesWith:
+            - rocket
+        tags:
+          - "scene:flight-sim-city-lite"
+          - "feature:demo"
+          - "domain:arcade"
+          - "entity:threejs"
+      -
+        id: "east-lite-tower-2"
+        context: threejs
+        type: box
+        position:
+          x: 12.8
+          y: 7.5
+          z: -36
+        size:
+          width: 5.2
+          height: 15
+          depth: 5.2
+        material:
+          color: "#465C73"
+          usePbr: true
+          roughness: 0.7
+          metalness: 0.2
+        collision:
+          collidable: true
+          collisionGroups:
+            - building
+          collidesWith:
+            - rocket
+        tags:
+          - "scene:flight-sim-city-lite"
+          - "feature:demo"
+          - "domain:arcade"
+          - "entity:threejs"
+      -
+        id: "east-lite-tower-3"
+        context: threejs
+        type: box
+        position:
+          x: 12.8
+          y: 9.5
+          z: -72
+        size:
+          width: 5.2
+          height: 19
+          depth: 5.2
+        material:
+          color: "#3D5267"
+          usePbr: true
+          roughness: 0.7
+          metalness: 0.2
+        collision:
+          collidable: true
+          collisionGroups:
+            - building
+          collidesWith:
+            - rocket
+        tags:
+          - "scene:flight-sim-city-lite"
+          - "feature:demo"
+          - "domain:arcade"
+          - "entity:threejs"
+      -
+        id: plane
+        context: threejs
+        type: box
+        position:
+          x: {{ @vm.plane_x }}
+          y: {{ @vm.plane_y }}
+          z: 0
+        rotation:
+          x: {{ @vm.pitch }}
+          y: {{ @vm.yaw }}
+          z: {{ @vm.yaw_delta }}
+        size:
+          width: 1.2
+          height: 0.34
+          depth: 1.8
+        material:
+          color: "#EAF4FF"
+          usePbr: true
+          roughness: 0.26
+          metalness: 0.62
+          clearcoat: 0.7
+          clearcoatRoughness: 0.2
+        physics:
+          kinematic: true
+          bodyType: kinematic
+          forwardSpeedPath: speed
+          minForwardSpeed: 0
+          maxForwardSpeed: 85
+        actions:
+          control_tick:
+            sequence:
+              - gesture_tick
+              - steer_tick
+          steer_left:
+            stateMutations:
+              -
+                path: vm.yaw_input
+                operation: set
+                value: 1
+          steer_right:
+            stateMutations:
+              -
+                path: vm.yaw_input
+                operation: set
+                value: -1
+          steer_center:
+            stateMutations:
+              -
+                path: vm.yaw_input
+                operation: set
+                value: 0
+          gesture_tick:
+            stateMutations:
+              -
+                path: vm.gesture_pointer_x
+                operation: set_clamped
+                value: {{ @hub.tracker?.hands?.right?.fingers?.index?.tip?.x ?? 0.5 }}
+                min: 0
+                max: 1
+              -
+                path: vm.gesture_pointer_y
+                operation: set_clamped
+                value: {{ @hub.tracker?.hands?.right?.fingers?.index?.tip?.y ?? 0.5 }}
+                min: 0
+                max: 1
+              -
+                path: vm.hover_ready
+                operation: set
+                value: "{{ (@hub.tracker?.hands?.right?.fingers?.index?.extended ?? false) && (@hub.tracker?.hands?.right?.fingers?.thumb?.extended ?? false) && ((@hub.tracker?.gesture?.right?.pose ?? '') == 'point') && ((@hub.tracker?.gesture?.right?.pose_confidence ?? 0) > 0.35) && (Math.abs(@hub.tracker?.gesture?.right?.palm_tilt_fb ?? 0) < 0.5) && (Math.abs((@hub.tracker?.hands?.right?.fingers?.thumb?.tip?.y ?? 0.5) - (@hub.tracker?.hands?.right?.fingers?.thumb?.mcp?.y ?? 0.5)) < 0.08) && (Math.abs((@hub.tracker?.hands?.right?.fingers?.thumb?.tip?.x ?? 0.5) - (@hub.tracker?.hands?.right?.fingers?.thumb?.mcp?.x ?? 0.5)) > 0.04) }}"
+              -
+                path: vm.hover_in_circle
+                operation: set
+                value: "{{ (@vm.hover_ready ?? false) && (Math.sqrt(Math.pow((@vm.gesture_pointer_x ?? 0.5) - 0.5, 2) + Math.pow((@vm.gesture_pointer_y ?? 0.5) - 0.5, 2)) <= 0.11) }}"
+              -
+                path: vm.thumb_pinch
+                operation: set_clamped
+                value: "{{ (@hub.tracker?.hands?.right?.fingers?.index?.pinch?.strength ?? (@hub.tracker?.gesture?.right?.pinch_index ?? 0)) > 1 ? 1 : ((@hub.tracker?.hands?.right?.fingers?.index?.pinch?.strength ?? (@hub.tracker?.gesture?.right?.pinch_index ?? 0)) < 0 ? 0 : (@hub.tracker?.hands?.right?.fingers?.index?.pinch?.strength ?? (@hub.tracker?.gesture?.right?.pinch_index ?? 0))) }}"
+                min: 0
+                max: 1
+              -
+                path: vm.plane_x
+                operation: add_clamped
+                value: "{{ ((@vm.hover_ready ?? false) && !(@vm.hover_in_circle ?? false)) ? ((((((@vm.gesture_pointer_x ?? 0.5) - 0.5) / 0.35) > 1 ? 1 : ((((@vm.gesture_pointer_x ?? 0.5) - 0.5) / 0.35) < -1 ? -1 : (((@vm.gesture_pointer_x ?? 0.5) - 0.5) / 0.35)))) * 0.46) : 0 }}"
+                min: -24
+                max: 24
+              -
+                path: vm.plane_y
+                operation: add_clamped
+                value: "{{ ((@vm.hover_ready ?? false) && !(@vm.hover_in_circle ?? false)) ? (((((0.5 - (@vm.gesture_pointer_y ?? 0.5)) / 0.35) > 1 ? 1 : ((((0.5 - (@vm.gesture_pointer_y ?? 0.5)) / 0.35) < -1 ? -1 : ((0.5 - (@vm.gesture_pointer_y ?? 0.5)) / 0.35)))) * 0.34) : 0 }}"
+                min: 3
+                max: 44
+              -
+                path: vm.yaw_input
+                operation: set
+                value: "{{ (@vm.hover_ready ?? false) ? ((((((@hub.tracker?.hands?.right?.fingers?.index?.tip?.x ?? 0.5) - (@hub.tracker?.hands?.right?.fingers?.index?.mcp?.x ?? 0.5)) * 4) > 1) ? 1 : ((((@hub.tracker?.hands?.right?.fingers?.index?.tip?.x ?? 0.5) - (@hub.tracker?.hands?.right?.fingers?.index?.mcp?.x ?? 0.5)) * 4) < -1 ? -1 : (((@hub.tracker?.hands?.right?.fingers?.index?.tip?.x ?? 0.5) - (@hub.tracker?.hands?.right?.fingers?.index?.mcp?.x ?? 0.5)) * 4))) : (@vm.yaw_input ?? 0) }}"
+              -
+                path: vm.pitch
+                operation: add_clamped
+                value: "{{ (@vm.hover_ready ?? false) ? ((((((@hub.tracker?.hands?.right?.fingers?.index?.mcp?.y ?? 0.5) - (@hub.tracker?.hands?.right?.fingers?.index?.tip?.y ?? 0.5)) * 4) > 1 ? 1 : ((((@hub.tracker?.hands?.right?.fingers?.index?.mcp?.y ?? 0.5) - (@hub.tracker?.hands?.right?.fingers?.index?.tip?.y ?? 0.5)) * 4) < -1 ? -1 : (((@hub.tracker?.hands?.right?.fingers?.index?.mcp?.y ?? 0.5) - (@hub.tracker?.hands?.right?.fingers?.index?.tip?.y ?? 0.5)) * 4)))) * 0.018 : 0 }}"
+                min: -0.6
+                max: 0.6
+              -
+                path: vm.speed
+                operation: set_clamped
+                value: "{{ (@vm.hover_ready ?? false) ? ((@vm.thumb_pinch ?? 0) * 85) : (@vm.speed ?? 18) }}"
+                min: 0
+                max: 85
+          steer_tick:
+            stateMutations:
+              -
+                path: vm.yaw
+                operation: add_wrapped
+                value: {{ (@vm.yaw_input ?? 0) * 0.032 }}
+                min: -3.141592653589793
+                max: 3.141592653589793
+              -
+                path: vm.yaw_delta
+                operation: set_clamped
+                value: "{{ (@vm.yaw_delta ?? 0) + ((@vm.yaw_input ?? 0) * 0.03) - ((@vm.yaw_delta ?? 0) * 0.07) }}"
+                min: -0.42
+                max: 0.42
+          steer_up:
+            stateMutations:
+              -
+                path: vm.pitch
+                operation: add_clamped
+                value: 0.02
+                min: -0.6
+                max: 0.6
+          steer_down:
+            stateMutations:
+              -
+                path: vm.pitch
+                operation: add_clamped
+                value: -0.02
+                min: -0.6
+                max: 0.6
+          toggle_camera:
+            stateMutations:
+              -
+                path: vm.camera_mode
+                operation: cycle_enum
+                choices:
+                  - chase
+                  - pov
+          throttle_up:
+            stateMutations:
+              -
+                path: vm.speed
+                operation: add_clamped
+                value: 5
+                min: 0
+                max: 85
+          throttle_down:
+            stateMutations:
+              -
+                path: vm.speed
+                operation: add_clamped
+                value: -5
+                min: 0
+                max: 85
+          fire_rocket:
+            spawn:
+              count: 1
+              maxActive: 12
+              offset:
+                x: 0
+                y: -0.04
+                z: -1.45
+              speed: 180
+              velocityRelativeToRotation: true
+              template:
+                id: rocket
+                context: threejs
+                type: box
+                size:
+                  width: 0.14
+                  height: 0.14
+                  depth: 0.9
+                material:
+                  color: "#FFD2A3"
+                  emissive: "#FF7A00"
+                  emissiveIntensity: 2.1
+                  usePbr: true
+                  roughness: 0.28
+                  metalness: 0.22
+                physics:
+                  bodyType: dynamic
+                  lifetime: 2.2
+                collision:
+                  collidable: true
+                  collisionGroups:
+                    - rocket
+                  collidesWith:
+                    - building
+                  onCollision: explode
+                actions:
+                  explode:
+                    destroy: true
+                    spawn:
+                      count: 1
+                      template:
+                        id: "rocket-blast"
+                        context: threejs
+                        type: sphere
+                        size:
+                          radius: 0.72
+                        material:
+                          color: "#FFB366"
+                          emissive: "#FF6A00"
+                          emissiveIntensity: 2.4
+                          transparent: true
+                          opacity: 0.95
+                        physics:
+                          bodyType: kinematic
+                          lifetime: 0.14
+        callbacks:
+          onInterval:
+            seconds: 0.016
+            action: control_tick
+          onKeyHeld:
+            ArrowUp: steer_up
+            ArrowDown: steer_down
+          onKeyDown:
+            ArrowLeft: steer_left
+            ArrowRight: steer_right
+            w: throttle_up
+            s: throttle_down
+            c: toggle_camera
+            Space: fire_rocket
+            W: throttle_up
+            S: throttle_down
+            C: toggle_camera
+          onKeyUp:
+            ArrowLeft: steer_center
+            ArrowRight: steer_center
+        tags:
+          - "scene:flight-sim-city-lite"
+          - "feature:demo"
+          - "domain:arcade"
+          - "entity:threejs"
+componentInstances:
+  -
+    id: "flight-sim-city-lite-ui-instance"
+    component: "scene-ui"
+    idMode: preserve
+  -
+    id: "flight-sim-city-lite-threejs-instance"
+    component: "scene-3d"
+    idMode: preserve
+

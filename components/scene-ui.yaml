@@ -1,0 +1,45 @@
+components:
+  scene-ui:
+    tags:
+      - "scene:asteroids-scene"
+      - "feature:demo"
+      - "domain:arcade"
+    objects:
+      -
+        id: score
+        context: dom
+        type: div
+        tags:
+          - "entity:counter"
+          - "scene:asteroids-scene"
+          - "feature:demo"
+          - "domain:arcade"
+        position:
+          x: 20
+          y: 20
+        properties:
+          text: "SCORE: {{ @vm.score }}"
+        style:
+          color: "#00FF00"
+          fontSize: 24
+          fontFamily: monospace
+          fontWeight: bold
+      -
+        id: instructions
+        context: dom
+        type: div
+        tags:
+          - "entity:label"
+          - "scene:asteroids-scene"
+          - "feature:demo"
+          - "domain:arcade"
+        position:
+          x: 20
+          y: 330
+        properties:
+          text: ← → ROTATE | ↑ THRUST | SPACE SHOOT
+        style:
+          color: "#AAAAAA"
+          fontSize: 14
+          fontFamily: monospace
+

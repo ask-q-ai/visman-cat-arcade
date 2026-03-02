@@ -1,0 +1,361 @@
+vm_state:
+  bounces: 0
+components:
+  scene-canvas:
+    tags:
+      - "scene:bouncing-ball-hexagon-scene"
+      - "feature:demo"
+      - "domain:arcade"
+    objects:
+      -
+        id: "hex-outer"
+        context: canvas
+        type: polygon
+        position:
+          x: 320
+          y: 180
+        properties:
+          sides: 6
+          radius: 155
+          skip:
+            - 0
+        style:
+          strokeStyle: "#00FFFF"
+          lineWidth: 3
+        physics:
+          bodyType: kinematic
+          angularVelocity: 0.3
+          fixedRotation: false
+          bounce: 1
+          friction: 0
+        collision:
+          collisionGroups:
+            - walls
+        tags:
+          - "scene:bouncing-ball-hexagon-scene"
+          - "feature:demo"
+          - "domain:arcade"
+      -
+        id: "hex-mid"
+        context: canvas
+        type: polygon
+        position:
+          x: 320
+          y: 180
+        properties:
+          sides: 6
+          radius: 105
+          skip:
+            - 3
+        style:
+          strokeStyle: "#FF00FF"
+          lineWidth: 3
+        physics:
+          bodyType: kinematic
+          angularVelocity: -0.4
+          fixedRotation: false
+          bounce: 1
+          friction: 0
+        collision:
+          collisionGroups:
+            - walls
+        tags:
+          - "scene:bouncing-ball-hexagon-scene"
+          - "feature:demo"
+          - "domain:arcade"
+      -
+        id: "hex-inner"
+        context: canvas
+        type: polygon
+        position:
+          x: 320
+          y: 180
+        properties:
+          sides: 6
+          radius: 55
+          skip:
+            - 5
+        style:
+          strokeStyle: "#FFD700"
+          lineWidth: 3
+        physics:
+          bodyType: kinematic
+          angularVelocity: 0.6
+          fixedRotation: false
+          bounce: 1
+          friction: 0
+        collision:
+          collisionGroups:
+            - walls
+        tags:
+          - "scene:bouncing-ball-hexagon-scene"
+          - "feature:demo"
+          - "domain:arcade"
+      -
+        id: "ball-1"
+        context: canvas
+        type: circle
+        position:
+          x: 310
+          y: 170
+        size:
+          radius: 4
+        style:
+          fillStyle: "#FFFFFF"
+          strokeStyle: "#00FFFF"
+          lineWidth: 1
+        physics:
+          kinematic: true
+          bodyType: dynamic
+          vx: 140
+          vy: -80
+          ay: 80
+          bounce: 1
+          friction: 0
+          mass: 0.3
+        collision:
+          collisionGroups:
+            - ball
+          collidesWith:
+            - walls
+        tags:
+          - "scene:bouncing-ball-hexagon-scene"
+          - "feature:demo"
+          - "domain:arcade"
+      -
+        id: "ball-2"
+        context: canvas
+        type: circle
+        position:
+          x: 330
+          y: 160
+        size:
+          radius: 4
+        style:
+          fillStyle: "#FF8888"
+          strokeStyle: "#FF4444"
+          lineWidth: 1
+        physics:
+          kinematic: true
+          bodyType: dynamic
+          vx: -120
+          vy: 100
+          ay: 80
+          bounce: 1
+          friction: 0
+          mass: 0.3
+        collision:
+          collisionGroups:
+            - ball
+          collidesWith:
+            - walls
+        tags:
+          - "scene:bouncing-ball-hexagon-scene"
+          - "feature:demo"
+          - "domain:arcade"
+      -
+        id: "ball-3"
+        context: canvas
+        type: circle
+        position:
+          x: 315
+          y: 190
+        size:
+          radius: 4
+        style:
+          fillStyle: "#88FF88"
+          strokeStyle: "#44FF44"
+          lineWidth: 1
+        physics:
+          kinematic: true
+          bodyType: dynamic
+          vx: 100
+          vy: 150
+          ay: 80
+          bounce: 1
+          friction: 0
+          mass: 0.3
+        collision:
+          collisionGroups:
+            - ball
+          collidesWith:
+            - walls
+        tags:
+          - "scene:bouncing-ball-hexagon-scene"
+          - "feature:demo"
+          - "domain:arcade"
+      -
+        id: "ball-4"
+        context: canvas
+        type: circle
+        position:
+          x: 325
+          y: 175
+        size:
+          radius: 4
+        style:
+          fillStyle: "#8888FF"
+          strokeStyle: "#4444FF"
+          lineWidth: 1
+        physics:
+          kinematic: true
+          bodyType: dynamic
+          vx: -90
+          vy: -130
+          ay: 80
+          bounce: 1
+          friction: 0
+          mass: 0.3
+        collision:
+          collisionGroups:
+            - ball
+          collidesWith:
+            - walls
+        tags:
+          - "scene:bouncing-ball-hexagon-scene"
+          - "feature:demo"
+          - "domain:arcade"
+      -
+        id: "ball-5"
+        context: canvas
+        type: circle
+        position:
+          x: 320
+          y: 185
+        size:
+          radius: 4
+        style:
+          fillStyle: "#FFFF88"
+          strokeStyle: "#FFFF00"
+          lineWidth: 1
+        physics:
+          kinematic: true
+          bodyType: dynamic
+          vx: 170
+          vy: 60
+          ay: 80
+          bounce: 1
+          friction: 0
+          mass: 0.3
+        collision:
+          collisionGroups:
+            - ball
+          collidesWith:
+            - walls
+        tags:
+          - "scene:bouncing-ball-hexagon-scene"
+          - "feature:demo"
+          - "domain:arcade"
+      -
+        id: "ball-6"
+        context: canvas
+        type: circle
+        position:
+          x: 318
+          y: 172
+        size:
+          radius: 4
+        style:
+          fillStyle: "#FF88FF"
+          strokeStyle: "#FF00FF"
+          lineWidth: 1
+        physics:
+          kinematic: true
+          bodyType: dynamic
+          vx: -50
+          vy: -170
+          ay: 80
+          bounce: 1
+          friction: 0
+          mass: 0.3
+        collision:
+          collisionGroups:
+            - ball
+          collidesWith:
+            - walls
+        tags:
+          - "scene:bouncing-ball-hexagon-scene"
+          - "feature:demo"
+          - "domain:arcade"
+      -
+        id: "ball-7"
+        context: canvas
+        type: circle
+        position:
+          x: 322
+          y: 188
+        size:
+          radius: 4
+        style:
+          fillStyle: "#88FFFF"
+          strokeStyle: "#00FFFF"
+          lineWidth: 1
+        physics:
+          kinematic: true
+          bodyType: dynamic
+          vx: 130
+          vy: -100
+          ay: 80
+          bounce: 1
+          friction: 0
+          mass: 0.3
+        collision:
+          collisionGroups:
+            - ball
+          collidesWith:
+            - walls
+        tags:
+          - "scene:bouncing-ball-hexagon-scene"
+          - "feature:demo"
+          - "domain:arcade"
+  scene-ui:
+    tags:
+      - "scene:bouncing-ball-hexagon-scene"
+      - "feature:demo"
+      - "domain:arcade"
+    objects:
+      -
+        id: title
+        context: dom
+        type: div
+        position:
+          x: 155
+          y: 5
+        properties:
+          text: BOUNCING BALL IN HEXAGONS
+        style:
+          color: "#00FFFF"
+          fontSize: 16
+          fontWeight: bold
+          fontFamily: monospace
+        tags:
+          - "scene:bouncing-ball-hexagon-scene"
+          - "feature:demo"
+          - "domain:arcade"
+      -
+        id: subtitle
+        context: dom
+        type: div
+        position:
+          x: 210
+          y: 340
+        properties:
+          text: 7 BALLS  ·  3 RINGS  ·  GRAVITY
+        style:
+          color: "#555555"
+          fontSize: 11
+          fontFamily: monospace
+        tags:
+          - "scene:bouncing-ball-hexagon-scene"
+          - "feature:demo"
+          - "domain:arcade"
+componentInstances:
+  -
+    id: "bouncing-ball-hexagon-scene-canvas"
+    component: "scene-canvas"
+    idMode: preserve
+  -
+    id: "bouncing-ball-hexagon-scene-ui"
+    component: "scene-ui"
+    idMode: preserve
+
